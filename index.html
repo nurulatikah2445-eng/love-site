@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+    padding: 0;
+      background: linear-gradient(to top right, #ff9a9e, #fecfef);
+        font-family: 'Arial', sans-serif;
+          text-align: center;
+            overflow: hidden;
+            }
+
+            .container {
+              margin-top: 120px;
+              }
+
+              h1 {
+                font-size: 50px;
+                  color: white;
+                  }
+
+                  p {
+                    font-size: 20px;
+                      color: white;
+                      }
+
+                      button {
+                        padding: 15px 25px;
+                          font-size: 18px;
+                            border: none;
+                              border-radius: 12px;
+                                margin: 10px;
+                                  cursor: pointer;
+                                    transition: 0.3s;
+                                    }
+
+                                    #yesBtn {
+                                      background-color: #fff;
+                                        color: red;
+                                        }
+
+                                        #noBtn {
+                                          background-color: #ff4d6d;
+                                            color: white;
+                                              position: absolute;
+                                              }
+
+                                              button:hover {
+                                                transform: scale(1.1);
+                                                }
+
+                                                .heart {
+                                                  position: absolute;
+                                                    color: white;
+                                                      font-size: 20px;
+                                                        animation: float 5s linear infinite;
+                                                        }
+
+                                                        @keyframes float {
+                                                          0% { transform: translateY(0); opacity: 1; }
+                                                            100% { transform: translateY(-800px); opacity: 0; }
+                                                            }
+                                                            </style>
+                                                            </head>
+
+                                                            <body>
+
+                                                            <div class="container">
+                                                              <h1>I Love You ❤️</h1>
+                                                                <p>Do you love me?</p>
+
+                                                                  <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
+                                                                    <button id="noBtn" onmouseover="moveButton()">No 😢</button>
+
+                                                                      <p id="response"></p>
+                                                                      </div>
+
+                                                                      <script>
+                                                                      function yesClicked() {
+                                                                        document.getElementById("response").innerHTML = 
+                                                                            "YAYYY I LOVE YOU MORE 😭💖";
+                                                                            }
+
+                                                                            function moveButton() {
+                                                                              let btn = document.getElementById("noBtn");
+                                                                                let x = Math.random() * window.innerWidth;
+                                                                                  let y = Math.random() * window.innerHeight;
+                                                                                    btn.style.left = x + "px";
+                                                                                      btn.style.top = y + "px";
+                                                                                      }
+
+                                                                                      // floating hearts
+                                                                                      function createHeart() {
+                                                                                        let heart = document.createElement("div");
+                                                                                          heart.classList.add("heart");
+                                                                                            heart.innerHTML = "❤️";
+                                                                                              heart.style.left = Math.random() * 100 + "vw";
+                                                                                                heart.style.fontSize = Math.random() * 20 + 10 + "px";
+                                                                                                  document.body.appendChild(heart);
+
+                                                                                                    setTimeout(() => {
+                                                                                                        heart.remove();
+                                                                                                          }, 5000);
+                                                                                                          }
+
+                                                                                                          setInterval(createHeart, 300);
+                                                                                                          </script>
+
+                                                                                                          </body>
+                                                                                                          </html>
